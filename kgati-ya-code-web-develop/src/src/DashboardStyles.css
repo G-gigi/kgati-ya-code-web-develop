@@ -1,0 +1,362 @@
+/* src/DashboardStyles.css */
+
+/* --- General Layout --- */
+:root {
+    --color-sidebar-bg: #f6f6f7;
+    --color-header-bg: #ffffff;
+    --color-primary: #008060; /* Shopify Green */
+    --color-text-dark: #1a1a1a;
+    --color-text-medium: #6d7175;
+    --color-border: #e1e3e5;
+    --color-link: #007bff;
+    --color-active: #e9f0f9;
+}
+
+.admin-layout {
+    display: grid;
+    grid-template-rows: 60px 1fr; /* Header height, then main area */
+    grid-template-columns: 240px 1fr; /* Sidebar width, then content */
+    height: 100vh;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f4f6f8;
+}
+
+/* --- Top Bar --- */
+.top-bar {
+    grid-column: 1 / 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 24px;
+    background-color: var(--color-header-bg);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    background-color: var(--color-sidebar-bg);
+    border-radius: 6px;
+    padding: 6px 10px;
+    width: 350px;
+    border: 1px solid var(--color-border);
+}
+
+.search-icon {
+    font-size: 16px;
+    color: var(--color-text-medium);
+    margin-right: 8px;
+}
+
+.search-bar input {
+    border: none;
+    background: transparent;
+    flex-grow: 1;
+    font-size: 14px;
+}
+
+.search-bar input:focus {
+    outline: none;
+}
+
+.search-shortcut {
+    font-size: 10px;
+    color: var(--color-text-medium);
+    border: 1px solid var(--color-border);
+    padding: 2px 4px;
+    border-radius: 4px;
+}
+
+.user-area {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.notification-icon {
+    font-size: 20px;
+    color: var(--color-text-dark);
+}
+
+.my-store-badge {
+    background-color: var(--color-primary);
+    color: white;
+    font-weight: 600;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+.store-name-link {
+    color: var(--color-primary);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+/* --- Main Area --- */
+.main-area {
+    grid-row: 2 / 3;
+    grid-column: 1 / 3;
+    display: contents; /* Allows sidebar and content to occupy the grid cells */
+}
+
+/* --- Sidebar --- */
+.sidebar {
+    grid-row: 2 / 3;
+    grid-column: 1 / 2;
+    background-color: var(--color-sidebar-bg);
+    padding: 16px 0;
+    border-right: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.nav-menu {
+    flex-grow: 1;
+    padding-top: 8px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    font-size: 14px;
+    color: var(--color-text-dark);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.nav-item:hover {
+    background-color: var(--color-active);
+}
+
+.nav-item.active {
+    background-color: var(--color-active);
+    font-weight: 600;
+}
+
+.icon {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+    margin-right: 10px;
+}
+
+.nav-divider {
+    font-size: 11px;
+    color: var(--color-text-medium);
+    text-transform: uppercase;
+    padding: 16px 20px 8px;
+    font-weight: 600;
+}
+
+.sidebar-footer {
+    padding: 16px 20px;
+    border-top: 1px solid var(--color-border);
+    font-size: 14px;
+    color: var(--color-text-dark);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* --- Dashboard Content --- */
+.dashboard-content {
+    grid-row: 2 / 3;
+    grid-column: 2 / 3;
+    padding: 24px 40px;
+    overflow-y: auto;
+}
+
+/* Upgrade Banner */
+.banner-upgrade {
+    background-color: #1a1a1a;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.btn-select-plan {
+    background-color: white;
+    color: #1a1a1a;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-left: auto;
+}
+
+.banner-close {
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+.store-name-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--color-text-dark);
+    margin-bottom: 20px;
+}
+
+/* Onboarding Grid */
+.onboarding-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.onboarding-card {
+    grid-column: span 1;
+    background-color: var(--color-header-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 24px;
+}
+
+.onboarding-card:nth-child(1), .onboarding-card:nth-child(2) {
+    grid-column: span 1;
+    border: 1px solid #dcdfe3;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.card-media {
+    height: 120px;
+    background-color: var(--color-sidebar-bg);
+    border-radius: 4px;
+    margin-bottom: 16px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    border: 1px solid #c4c4c4;
+}
+
+/* Placeholder styles to simulate images in the card */
+.product-placeholder { 
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='10' y='10' width='80' height='80' fill='%23ffffff' stroke='%23d3d3d3' stroke-width='2'/%3E%3Cpath d='M30 40h40v30H30z' fill='%23f0f0f0'/%3E%3Ccircle cx='70' cy='30' r='8' fill='%23aaaaaa'/%3E%3C/svg%3E");
+}
+
+.design-placeholder {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='5' y='15' width='90' height='70' fill='%23ffffff' stroke='%23d3d3d3' stroke-width='2'/%3E%3Crect x='15' y='30' width='70' height='10' fill='%23e0e0e0'/%3E%3Crect x='15' y='45' width='40' height='10' fill='%23e0e0e0'/%3E%3Ctext x='70' y='50' font-size='15' font-family='Arial' fill='%23aaaaaa'%3E Aa%3C/text%3E%3C/svg%3E");
+}
+
+.card-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.card-description {
+    font-size: 13px;
+    color: var(--color-text-medium);
+    margin-bottom: 16px;
+}
+
+.card-description a {
+    color: var(--color-link);
+    text-decoration: none;
+}
+
+.card-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-secondary-link {
+    color: var(--color-link);
+    text-decoration: none;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.design-tag {
+    background-color: #e6f7f3;
+    color: var(--color-primary);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+/* Setup Sections */
+.setup-section {
+    background-color: var(--color-header-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.setup-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.payment-icons {
+    /* Placeholder for payment provider icons */
+    height: 20px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20'%3E%3Ctext x='0' y='15' font-size='14' font-family='Arial' fill='%23000'%3E VISA %3C/text%3E%3Ctext x='35' y='15' font-size='14' font-family='Arial' fill='%23000'%3E PayPal %3C/text%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+.shipping-tag, .domain-url {
+    font-size: 13px;
+    color: var(--color-text-medium);
+    padding: 4px 8px;
+    background-color: #f0f0f0;
+    border-radius: 4px;
+    display: inline-block;
+    align-self: flex-start;
+}
+
+.btn-secondary {
+    background-color: #ffffff;
+    color: var(--color-text-dark);
+    border: 1px solid var(--color-border);
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-weight: 500;
+    cursor: pointer;
+    font-size: 14px;
+    width: fit-content;
+}
+
+/* Trial Bar */
+.trial-bar {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #1a1a1a;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-size: 14px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
